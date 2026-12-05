@@ -3,16 +3,17 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>grantogamesvr</title>
+  <title>Granto Games VR | Official Hub</title>
   <style>
     :root {
-      --bg: #070b08;
-      --surface: #0e1610;
-      --border: #1b3321;
+      --bg: #040805;
+      --surface: rgba(11, 22, 14, 0.78);
+      --surface-hover: rgba(16, 34, 21, 0.92);
+      --border: #193b22;
       --green: #00ff66;
-      --green-dim: #00b347;
-      --text: #e6f4ea;
-      --muted: #8aa392;
+      --green-dark: #00993d;
+      --text: #ebfff0;
+      --muted: #8cb398;
     }
 
     * {
@@ -21,45 +22,81 @@
       padding: 0;
     }
 
+    html {
+      scroll-behavior: smooth;
+    }
+
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, monospace;
       background-color: var(--bg);
-      background-image: 
-        radial-gradient(circle at 50% 0%, rgba(0, 255, 102, 0.12), transparent 60%),
-        linear-gradient(rgba(0, 255, 102, 0.03) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(0, 255, 102, 0.03) 1px, transparent 1px);
-      background-size: 100% 100%, 32px 32px, 32px 32px;
       color: var(--text);
       line-height: 1.6;
       min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Animated Matrix Canvas */
+    #matrix-bg {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+      opacity: 0.22;
+      pointer-events: none;
+    }
+
+    .glow-orb {
+      position: fixed;
+      top: -150px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 650px;
+      height: 400px;
+      background: radial-gradient(circle, rgba(0, 255, 102, 0.18) 0%, transparent 70%);
+      z-index: -1;
+      pointer-events: none;
     }
 
     .container {
-      max-width: 900px;
+      max-width: 960px;
       margin: 0 auto;
-      padding: 2rem 1.5rem;
+      padding: 1.5rem;
     }
 
-    /* Navigation */
+    /* Header */
     header {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 1rem 0 4rem;
+      padding: 1rem 1.5rem;
+      margin-bottom: 3rem;
+      background: var(--surface);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      border-radius: 14px;
     }
 
     .logo {
-      font-weight: 700;
-      font-size: 1.2rem;
+      font-weight: 800;
+      font-size: 1.15rem;
       color: var(--green);
       letter-spacing: 1px;
+      text-shadow: 0 0 12px rgba(0, 255, 102, 0.4);
+    }
+
+    nav {
+      display: flex;
+      gap: 1.25rem;
     }
 
     nav a {
       color: var(--muted);
       text-decoration: none;
-      margin-left: 1.5rem;
-      font-size: 0.95rem;
+      font-size: 0.9rem;
+      font-weight: 600;
       transition: color 0.2s;
     }
 
@@ -69,29 +106,50 @@
 
     /* Hero Section */
     .hero {
-      padding: 2rem 0 5rem;
+      text-align: center;
+      padding: 2.5rem 1rem 4rem;
     }
 
-    .badge {
-      display: inline-block;
-      padding: 0.3rem 0.8rem;
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.35rem 1rem;
       border: 1px solid var(--border);
       background: rgba(0, 255, 102, 0.08);
       color: var(--green);
       border-radius: 999px;
       font-size: 0.85rem;
-      margin-bottom: 1.2rem;
+      font-weight: 600;
+      margin-bottom: 1.5rem;
+    }
+
+    .pulse-dot {
+      width: 8px;
+      height: 8px;
+      background: var(--green);
+      border-radius: 50%;
+      box-shadow: 0 0 8px var(--green);
+      animation: pulse 1.8s infinite;
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(0.95); opacity: 1; }
+      50% { transform: scale(1.3); opacity: 0.5; }
+      100% { transform: scale(0.95); opacity: 1; }
     }
 
     h1 {
-      font-size: clamp(2.2rem, 5vw, 3.8rem);
-      line-height: 1.15;
+      font-size: clamp(2.3rem, 6vw, 4.2rem);
+      font-weight: 800;
+      line-height: 1.1;
       margin-bottom: 1rem;
+      letter-spacing: -1px;
     }
 
     .highlight {
       color: var(--green);
-      text-shadow: 0 0 20px rgba(0, 255, 102, 0.4);
+      text-shadow: 0 0 25px rgba(0, 255, 102, 0.45);
     }
 
     .cursor {
@@ -108,102 +166,179 @@
 
     .hero p {
       color: var(--muted);
-      max-width: 580px;
+      max-width: 600px;
+      margin: 0 auto 2.2rem;
       font-size: 1.1rem;
-      margin-bottom: 2rem;
     }
 
-    .buttons {
+    /* Action Buttons */
+    .cta-group {
       display: flex;
+      justify-content: center;
       gap: 1rem;
       flex-wrap: wrap;
     }
 
     .btn {
-      padding: 0.75rem 1.5rem;
-      border-radius: 8px;
-      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      padding: 0.85rem 1.6rem;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.98rem;
       text-decoration: none;
-      transition: all 0.2s ease;
-      cursor: pointer;
+      transition: all 0.25s ease;
     }
 
-    .btn-primary {
+    .btn svg {
+      width: 20px;
+      height: 20px;
+      fill: currentColor;
+    }
+
+    .btn-green {
       background: var(--green);
-      color: #041208;
-      box-shadow: 0 0 20px rgba(0, 255, 102, 0.3);
+      color: #031207;
+      box-shadow: 0 0 22px rgba(0, 255, 102, 0.35);
     }
 
-    .btn-primary:hover {
-      background: #33ff85;
-      transform: translateY(-2px);
-      box-shadow: 0 0 28px rgba(0, 255, 102, 0.55);
+    .btn-green:hover {
+      background: #4dff94;
+      transform: translateY(-3px);
+      box-shadow: 0 0 32px rgba(0, 255, 102, 0.65);
     }
 
-    .btn-outline {
-      border: 1px solid var(--border);
-      color: var(--text);
+    .btn-glass {
       background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(10px);
     }
 
-    .btn-outline:hover {
+    .btn-glass:hover {
       border-color: var(--green);
       color: var(--green);
+      transform: translateY(-3px);
+      box-shadow: 0 8px 24px rgba(0, 255, 102, 0.15);
     }
 
-    /* Projects Grid */
+    /* Section Headings */
     .section-title {
-      font-size: 1.5rem;
-      margin-bottom: 1.5rem;
+      font-size: 1.4rem;
+      margin-bottom: 1.25rem;
       display: flex;
       align-items: center;
       gap: 0.6rem;
+      color: var(--text);
     }
 
-    .section-title::before {
-      content: ">";
+    .section-title span {
       color: var(--green);
     }
 
+    /* Social Banner Cards */
+    .social-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.25rem;
+      margin-bottom: 3.5rem;
+    }
+
+    .social-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.4rem 1.6rem;
+      background: var(--surface);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      text-decoration: none;
+      color: var(--text);
+      transition: all 0.25s ease;
+    }
+
+    .social-card:hover {
+      background: var(--surface-hover);
+      border-color: var(--green);
+      transform: translateY(-4px);
+      box-shadow: 0 10px 28px rgba(0, 255, 102, 0.18);
+    }
+
+    .social-info h3 {
+      color: var(--green);
+      font-size: 1.15rem;
+      margin-bottom: 0.2rem;
+    }
+
+    .social-info p {
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    .arrow-badge {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: rgba(0, 255, 102, 0.1);
+      color: var(--green);
+      display: grid;
+      place-items: center;
+      font-weight: bold;
+      transition: transform 0.25s ease;
+    }
+
+    .social-card:hover .arrow-badge {
+      background: var(--green);
+      color: #031207;
+      transform: rotate(-45deg);
+    }
+
+    /* Projects Grid */
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
       gap: 1.25rem;
       margin-bottom: 4rem;
     }
 
     .card {
       background: var(--surface);
+      backdrop-filter: blur(12px);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 1.5rem;
-      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+      border-radius: 14px;
+      padding: 1.6rem;
+      transition: all 0.25s ease;
     }
 
     .card:hover {
       transform: translateY(-4px);
       border-color: var(--green);
-      box-shadow: 0 8px 25px rgba(0, 255, 102, 0.12);
+      background: var(--surface-hover);
+      box-shadow: 0 10px 30px rgba(0, 255, 102, 0.14);
     }
 
     .card h3 {
       color: var(--green);
-      margin-bottom: 0.5rem;
+      margin-bottom: 0.6rem;
       font-size: 1.15rem;
     }
 
     .card p {
       color: var(--muted);
-      font-size: 0.95rem;
-      margin-bottom: 1rem;
+      font-size: 0.93rem;
+      margin-bottom: 1.2rem;
     }
 
     .tag {
       display: inline-block;
       font-size: 0.75rem;
-      padding: 0.2rem 0.6rem;
-      border-radius: 4px;
+      font-weight: 600;
+      padding: 0.25rem 0.65rem;
+      border-radius: 6px;
       background: rgba(0, 255, 102, 0.1);
+      border: 1px solid rgba(0, 255, 102, 0.25);
       color: var(--green);
       margin-right: 0.4rem;
     }
@@ -213,88 +348,36 @@
       padding: 2rem 0;
       border-top: 1px solid var(--border);
       color: var(--muted);
-      font-size: 0.9rem;
+      font-size: 0.88rem;
     }
   </style>
 </head>
 <body>
+  <canvas id="matrix-bg"></canvas>
+  <div class="glow-orb"></div>
+
   <div class="container">
     <header>
-      <div class="logo">~/grantogamesvr</div>
+      <div class="logo">~/GRANTO_GAMES_VR</div>
       <nav>
+        <a href="#community">Community</a>
         <a href="#projects">Projects</a>
-        <a href="https://github.com" target="_blank">GitHub</a>
       </nav>
     </header>
 
     <section class="hero">
-      <div class="badge">● Online & Building</div>
-      <h1>Hi, I'm <span class="highlight" id="typed-text"></span><span class="cursor">&nbsp;</span></h1>
+      <div class="status-pill">
+        <span class="pulse-dot"></span>
+        VR Creator &amp; Developer
+      </div>
+      <h1>Welcome to <br><span class="highlight" id="typed-text"></span><span class="cursor">&nbsp;</span></h1>
       <p>
-        I build games, web apps, and cool experiments. Welcome to my corner of the internet hosted on GitHub Pages.
+        Official hub for VR gameplay, Gorilla Tag content, game projects, and community events. Jump into the Discord or check out the latest videos below!
       </p>
-      <div class="buttons">
-        <a href="#projects" class="btn btn-primary">Explore Projects</a>
-        <a href="https://github.com" target="_blank" class="btn btn-outline">Follow on GitHub</a>
-      </div>
-    </section>
 
-    <section id="projects">
-      <h2 class="section-title">idk what im doing</h2>
-      <div class="grid">
-        <div class="card">
-          <h3>wip</h3>
-          <p>wip
-          <span class="tag">HTML5</span>
-          <span class="tag">Game Dev</span>
-        </div>
-
-        <div class="card">
-          <h3>Neon Engine</h3>
-          <p>A lightweight experimental framework built for speed and clean code.</p>
-          <span class="tag">JavaScript</span>
-          <span class="tag">Open Source</span>
-        </div>
-
-        <div class="card">
-          <h3>Cyber Synth</h3>
-          <p>Interactive browser-based audio visualizer and sound generator.</p>
-          <span class="tag">Web Audio</span>
-          <span class="tag">CSS</span>
-        </div>
-      </div>
-    </section>
-
-    <footer>
-      hello
-    </footer>
-  </div>
-
-  <script>
-    const words = ["a Creator.", "a Developer.", "Your Name."];
-    let wordIndex = 0;
-    let charIndex = 0;
-    let isDeleting = false;
-    const typedElement = document.getElementById("typed-text");
-
-    function typeEffect() {
-      const currentWord = words[wordIndex];
-      typedElement.textContent = currentWord.substring(0, charIndex);
-
-      if (!isDeleting && charIndex < currentWord.length) {
-        charIndex++;
-        setTimeout(typeEffect, 110);
-      } else if (isDeleting && charIndex > 0) {
-        charIndex--;
-        setTimeout(typeEffect, 60);
-      } else {
-        isDeleting = !isDeleting;
-        if (!isDeleting) wordIndex = (wordIndex + 1) % words.length;
-        setTimeout(typeEffect, isDeleting ? 1200 : 300);
-      }
-    }
-
-    typeEffect();
-  </script>
-</body>
-</html>
+      <div class="cta-group">
+        <a href="https://www.youtube.com/@granto_gamesvrgtagyt" target="_blank" rel="noopener" class="btn btn-green">
+          <svg viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+          Subscribe on YouTube
+        </a>
+        <a href="https://discord.gg" target="_blank" rel="noopener" class="btn btn-glass">
