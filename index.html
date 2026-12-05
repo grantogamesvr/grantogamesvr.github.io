@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Portfolio</title>
+  <style>
+    :root {
+      --bg: #070b08;
+      --surface: #0e1610;
+      --border: #1b3321;
+      --green: #00ff66;
+      --green-dim: #00b347;
+      --text: #e6f4ea;
+      --muted: #8aa392;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, monospace;
+      background-color: var(--bg);
+      background-image: 
+        radial-gradient(circle at 50% 0%, rgba(0, 255, 102, 0.12), transparent 60%),
+        linear-gradient(rgba(0, 255, 102, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 255, 102, 0.03) 1px, transparent 1px);
+      background-size: 100% 100%, 32px 32px, 32px 32px;
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 2rem 1.5rem;
+    }
+
+    /* Navigation */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 0 4rem;
+    }
+
+    .logo {
+      font-weight: 700;
+      font-size: 1.2rem;
+      color: var(--green);
+      letter-spacing: 1px;
+    }
+
+    nav a {
+      color: var(--muted);
+      text-decoration: none;
+      margin-left: 1.5rem;
+      font-size: 0.95rem;
+      transition: color 0.2s;
+    }
+
+    nav a:hover {
+      color: var(--green);
+    }
+
+    /* Hero Section */
+    .hero {
+      padding: 2rem 0 5rem;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 0.3rem 0.8rem;
+      border: 1px solid var(--border);
+      background: rgba(0, 255, 102, 0.08);
+      color: var(--green);
+      border-radius: 999px;
+      font-size: 0.85rem;
+      margin-bottom: 1.2rem;
+    }
+
+    h1 {
+      font-size: clamp(2.2rem, 5vw, 3.8rem);
+      line-height: 1.15;
+      margin-bottom: 1rem;
+    }
+
+    .highlight {
+      color: var(--green);
+      text-shadow: 0 0 20px rgba(0, 255, 102, 0.4);
+    }
+
+    .cursor {
+      display: inline-block;
+      width: 10px;
+      background-color: var(--green);
+      animation: blink 1s infinite;
+    }
+
+    @keyframes blink {
+      0%, 50% { opacity: 1; }
+      51%, 100% { opacity: 0; }
+    }
+
+    .hero p {
+      color: var(--muted);
+      max-width: 580px;
+      font-size: 1.1rem;
+      margin-bottom: 2rem;
+    }
+
+    .buttons {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      padding: 0.75rem 1.5rem;
+      border-radius: 8px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.2s ease;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background: var(--green);
+      color: #041208;
+      box-shadow: 0 0 20px rgba(0, 255, 102, 0.3);
+    }
+
+    .btn-primary:hover {
+      background: #33ff85;
+      transform: translateY(-2px);
+      box-shadow: 0 0 28px rgba(0, 255, 102, 0.55);
+    }
+
+    .btn-outline {
+      border: 1px solid var(--border);
+      color: var(--text);
+      background: var(--surface);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--green);
+      color: var(--green);
+    }
+
+    /* Projects Grid */
+    .section-title {
+      font-size: 1.5rem;
+      margin-bottom: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .section-title::before {
+      content: ">";
+      color: var(--green);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.25rem;
+      margin-bottom: 4rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: var(--green);
+      box-shadow: 0 8px 25px rgba(0, 255, 102, 0.12);
+    }
+
+    .card h3 {
+      color: var(--green);
+      margin-bottom: 0.5rem;
+      font-size: 1.15rem;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-bottom: 1rem;
+    }
+
+    .tag {
+      display: inline-block;
+      font-size: 0.75rem;
+      padding: 0.2rem 0.6rem;
+      border-radius: 4px;
+      background: rgba(0, 255, 102, 0.1);
+      color: var(--green);
+      margin-right: 0.4rem;
+    }
+
+    footer {
+      text-align: center;
+      padding: 2rem 0;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="logo">~/YOUR_NAME</div>
+      <nav>
+        <a href="#projects">Projects</a>
+        <a href="https://github.com" target="_blank">GitHub</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <div class="badge">● Online & Building</div>
+      <h1>Hi, I'm <span class="highlight" id="typed-text"></span><span class="cursor">&nbsp;</span></h1>
+      <p>
+        I build games, web apps, and cool experiments. Welcome to my corner of the internet hosted on GitHub Pages.
+      </p>
+      <div class="buttons">
+        <a href="#projects" class="btn btn-primary">Explore Projects</a>
+        <a href="https://github.com" target="_blank" class="btn btn-outline">Follow on GitHub</a>
+      </div>
+    </section>
+
+    <section id="projects">
+      <h2 class="section-title">Featured Projects</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>Project Alpha</h3>
+          <p>An indie game or tool with smooth mechanics and retro-modern aesthetics.</p>
+          <span class="tag">HTML5</span>
+          <span class="tag">Game Dev</span>
+        </div>
+
+        <div class="card">
+          <h3>Neon Engine</h3>
+          <p>A lightweight experimental framework built for speed and clean code.</p>
+          <span class="tag">JavaScript</span>
+          <span class="tag">Open Source</span>
+        </div>
+
+        <div class="card">
+          <h3>Cyber Synth</h3>
+          <p>Interactive browser-based audio visualizer and sound generator.</p>
+          <span class="tag">Web Audio</span>
+          <span class="tag">CSS</span>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      Built with 💚 and hosted on GitHub Pages
+    </footer>
+  </div>
+
+  <script>
+    const words = ["a Creator.", "a Developer.", "Your Name."];
+    let wordIndex = 0;
+    let charIndex = 0;
+    let isDeleting = false;
+    const typedElement = document.getElementById("typed-text");
+
+    function typeEffect() {
+      const currentWord = words[wordIndex];
+      typedElement.textContent = currentWord.substring(0, charIndex);
+
+      if (!isDeleting && charIndex < currentWord.length) {
+        charIndex++;
+        setTimeout(typeEffect, 110);
+      } else if (isDeleting && charIndex > 0) {
+        charIndex--;
+        setTimeout(typeEffect, 60);
+      } else {
+        isDeleting = !isDeleting;
+        if (!isDeleting) wordIndex = (wordIndex + 1) % words.length;
+        setTimeout(typeEffect, isDeleting ? 1200 : 300);
+      }
+    }
+
+    typeEffect();
+  </script>
+</body>
+</html>
