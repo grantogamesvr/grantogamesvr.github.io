@@ -1,383 +1,96 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Granto Games VR | Official Hub</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Granto Games</title>
+
   <style>
+    @font-face {
+      font-family: "Tiny5";
+      src: url("Tiny5-Regular.ttf") format("truetype");
+      font-display: swap;
+    }
+
     :root {
-      --bg: #040805;
-      --surface: rgba(11, 22, 14, 0.78);
-      --surface-hover: rgba(16, 34, 21, 0.92);
-      --border: #193b22;
-      --green: #00ff66;
-      --green-dark: #00993d;
-      --text: #ebfff0;
-      --muted: #8cb398;
+      --font: "Tiny5", "Courier New", monospace;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, monospace;
-      background-color: var(--bg);
-      color: var(--text);
-      line-height: 1.6;
       min-height: 100vh;
-      overflow-x: hidden;
-    }
-
-    /* Animated Matrix Canvas */
-    #matrix-bg {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      z-index: -1;
-      opacity: 0.22;
-      pointer-events: none;
-    }
-
-    .glow-orb {
-      position: fixed;
-      top: -150px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 650px;
-      height: 400px;
-      background: radial-gradient(circle, rgba(0, 255, 102, 0.18) 0%, transparent 70%);
-      z-index: -1;
-      pointer-events: none;
-    }
-
-    .container {
-      max-width: 960px;
-      margin: 0 auto;
-      padding: 1.5rem;
-    }
-
-    /* Header */
-    header {
       display: flex;
-      justify-content: space-between;
       align-items: center;
-      padding: 1rem 1.5rem;
-      margin-bottom: 3rem;
-      background: var(--surface);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-    }
-
-    .logo {
-      font-weight: 800;
-      font-size: 1.15rem;
-      color: var(--green);
-      letter-spacing: 1px;
-      text-shadow: 0 0 12px rgba(0, 255, 102, 0.4);
-    }
-
-    nav {
-      display: flex;
-      gap: 1.25rem;
-    }
-
-    nav a {
-      color: var(--muted);
-      text-decoration: none;
-      font-size: 0.9rem;
-      font-weight: 600;
-      transition: color 0.2s;
-    }
-
-    nav a:hover {
-      color: var(--green);
-    }
-
-    /* Hero Section */
-    .hero {
-      text-align: center;
-      padding: 2.5rem 1rem 4rem;
-    }
-
-    .status-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      padding: 0.35rem 1rem;
-      border: 1px solid var(--border);
-      background: rgba(0, 255, 102, 0.08);
-      color: var(--green);
-      border-radius: 999px;
-      font-size: 0.85rem;
-      font-weight: 600;
-      margin-bottom: 1.5rem;
-    }
-
-    .pulse-dot {
-      width: 8px;
-      height: 8px;
-      background: var(--green);
-      border-radius: 50%;
-      box-shadow: 0 0 8px var(--green);
-      animation: pulse 1.8s infinite;
-    }
-
-    @keyframes pulse {
-      0% { transform: scale(0.95); opacity: 1; }
-      50% { transform: scale(1.3); opacity: 0.5; }
-      100% { transform: scale(0.95); opacity: 1; }
-    }
-
-    h1 {
-      font-size: clamp(2.3rem, 6vw, 4.2rem);
-      font-weight: 800;
-      line-height: 1.1;
-      margin-bottom: 1rem;
-      letter-spacing: -1px;
-    }
-
-    .highlight {
-      color: var(--green);
-      text-shadow: 0 0 25px rgba(0, 255, 102, 0.45);
-    }
-
-    .cursor {
-      display: inline-block;
-      width: 10px;
-      background-color: var(--green);
-      animation: blink 1s infinite;
-    }
-
-    @keyframes blink {
-      0%, 50% { opacity: 1; }
-      51%, 100% { opacity: 0; }
-    }
-
-    .hero p {
-      color: var(--muted);
-      max-width: 600px;
-      margin: 0 auto 2.2rem;
-      font-size: 1.1rem;
-    }
-
-    /* Action Buttons */
-    .cta-group {
-      display: flex;
       justify-content: center;
-      gap: 1rem;
-      flex-wrap: wrap;
+      overflow: hidden;
+      position: relative;
+      font-family: var(--font);
+      letter-spacing: 1px;
+      -webkit-font-smoothing: none;
+      color: #14532d;
+      background: linear-gradient(135deg, #f0fff4 0%, #dcfce7 50%, #bbf7d0 100%);
+      background-size: 200% 200%;
+      animation: bgShift 12s ease-in-out infinite alternate;
     }
 
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.6rem;
-      padding: 0.85rem 1.6rem;
-      border-radius: 10px;
-      font-weight: 700;
-      font-size: 0.98rem;
-      text-decoration: none;
-      transition: all 0.25s ease;
+    @keyframes bgShift {
+      from { background-position: 0% 50%; }
+      to   { background-position: 100% 50%; }
     }
 
-    .btn svg {
-      width: 20px;
-      height: 20px;
-      fill: currentColor;
-    }
-
-    .btn-green {
-      background: var(--green);
-      color: #031207;
-      box-shadow: 0 0 22px rgba(0, 255, 102, 0.35);
-    }
-
-    .btn-green:hover {
-      background: #4dff94;
-      transform: translateY(-3px);
-      box-shadow: 0 0 32px rgba(0, 255, 102, 0.65);
-    }
-
-    .btn-glass {
-      background: var(--surface);
-      color: var(--text);
-      border: 1px solid var(--border);
-      backdrop-filter: blur(10px);
-    }
-
-    .btn-glass:hover {
-      border-color: var(--green);
-      color: var(--green);
-      transform: translateY(-3px);
-      box-shadow: 0 8px 24px rgba(0, 255, 102, 0.15);
-    }
-
-    /* Section Headings */
-    .section-title {
-      font-size: 1.4rem;
-      margin-bottom: 1.25rem;
-      display: flex;
-      align-items: center;
-      gap: 0.6rem;
-      color: var(--text);
-    }
-
-    .section-title span {
-      color: var(--green);
-    }
-
-    /* Social Banner Cards */
-    .social-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 1.25rem;
-      margin-bottom: 3.5rem;
-    }
-
-    .social-card {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 1.4rem 1.6rem;
-      background: var(--surface);
-      backdrop-filter: blur(12px);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      text-decoration: none;
-      color: var(--text);
-      transition: all 0.25s ease;
-    }
-
-    .social-card:hover {
-      background: var(--surface-hover);
-      border-color: var(--green);
-      transform: translateY(-4px);
-      box-shadow: 0 10px 28px rgba(0, 255, 102, 0.18);
-    }
-
-    .social-info h3 {
-      color: var(--green);
-      font-size: 1.15rem;
-      margin-bottom: 0.2rem;
-    }
-
-    .social-info p {
-      color: var(--muted);
-      font-size: 0.88rem;
-    }
-
-    .arrow-badge {
-      width: 38px;
-      height: 38px;
+    /* Floating blobs */
+    .blob {
+      position: absolute;
       border-radius: 50%;
-      background: rgba(0, 255, 102, 0.1);
-      color: var(--green);
-      display: grid;
-      place-items: center;
-      font-weight: bold;
-      transition: transform 0.25s ease;
+      background: rgba(34, 197, 94, 0.25);
+      filter: blur(2px);
+      animation: floaty 8s ease-in-out infinite;
+      z-index: 0;
+    }
+    .b1 { width: 220px; height: 220px; top: -60px;  left: -60px; }
+    .b2 { width: 160px; height: 160px; bottom: 8%;  right: -40px; animation-delay: -3s; }
+    .b3 { width: 110px; height: 110px; top: 18%;    right: 12%;  animation-delay: -5s; background: rgba(74, 222, 128, 0.3); }
+    .b4 { width: 90px;  height: 90px;  bottom: 14%; left: 10%;   animation-delay: -1s; background: rgba(74, 222, 128, 0.3); }
+
+    @keyframes floaty {
+      0%, 100% { transform: translateY(0) scale(1); }
+      50%      { transform: translateY(-28px) scale(1.08); }
     }
 
-    .social-card:hover .arrow-badge {
-      background: var(--green);
-      color: #031207;
-      transform: rotate(-45deg);
+    /* Falling emojis */
+    .emoji {
+      position: absolute;
+      top: -50px;
+      font-size: 2rem;
+      opacity: 0.8;
+      animation: fall linear infinite;
+      z-index: 0;
+      user-select: none;
     }
-
-    /* Projects Grid */
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
-      gap: 1.25rem;
-      margin-bottom: 4rem;
+    @keyframes fall {
+      to { transform: translateY(115vh) rotate(360deg); }
     }
 
     .card {
-      background: var(--surface);
-      backdrop-filter: blur(12px);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 1.6rem;
-      transition: all 0.25s ease;
-    }
-
-    .card:hover {
-      transform: translateY(-4px);
-      border-color: var(--green);
-      background: var(--surface-hover);
-      box-shadow: 0 10px 30px rgba(0, 255, 102, 0.14);
-    }
-
-    .card h3 {
-      color: var(--green);
-      margin-bottom: 0.6rem;
-      font-size: 1.15rem;
-    }
-
-    .card p {
-      color: var(--muted);
-      font-size: 0.93rem;
-      margin-bottom: 1.2rem;
-    }
-
-    .tag {
-      display: inline-block;
-      font-size: 0.75rem;
-      font-weight: 600;
-      padding: 0.25rem 0.65rem;
-      border-radius: 6px;
-      background: rgba(0, 255, 102, 0.1);
-      border: 1px solid rgba(0, 255, 102, 0.25);
-      color: var(--green);
-      margin-right: 0.4rem;
-    }
-
-    footer {
+      position: relative;
+      z-index: 1;
+      width: min(92%, 460px);
+      padding: 40px 28px 36px;
       text-align: center;
-      padding: 2rem 0;
-      border-top: 1px solid var(--border);
-      color: var(--muted);
-      font-size: 0.88rem;
+      background: rgba(255, 255, 255, 0.65);
+      backdrop-filter: blur(8px);
+      border: 3px solid #22c55e;
+      border-radius: 28px;
+      box-shadow: 0 8px 0 #16a34a, 0 18px 40px rgba(22, 163, 74, 0.25);
+      animation: popIn 0.7s cubic-bezier(.2, 1.6, .4, 1) both;
     }
-  </style>
-</head>
-<body>
-  <canvas id="matrix-bg"></canvas>
-  <div class="glow-orb"></div>
 
-  <div class="container">
-    <header>
-      <div class="logo">~/GRANTO_GAMES_VR</div>
-      <nav>
-        <a href="#community">Community</a>
-        <a href="#projects">Projects</a>
-      </nav>
-    </header>
+    @keyframes popIn {
+      from { transform: scale(0.6) rotate(-4deg); opacity: 0; }
+      to   { transform: scale(1) rotate(0); opacity: 1; }
+    }
 
-    <section class="hero">
-      <div class="status-pill">
-        <span class="pulse-dot"></span>
-        VR Creator &amp; Developer
-      </div>
-      <h1>Welcome to <br><span class="highlight" id="typed-text"></span><span class="cursor">&nbsp;</span></h1>
-      <p>
-        Official hub for VR gameplay, Gorilla Tag content, game projects, and community events. Jump into the Discord or check out the latest videos below!
-      </p>
-
-      <div class="cta-group">
-        <a href="https://www.youtube.com/@granto_gamesvrgtagyt" target="_blank" rel="noopener" class="btn btn-green">
-          <svg viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
-          Subscribe on YouTube
-        </a>
-        <a href="https://discord.gg" target="_blank" rel="noopener" class="btn btn-glass">
+    .gorilla {
+      font-size: 3.4rem;
+      display: inline-block;
